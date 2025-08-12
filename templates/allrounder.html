@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPL</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css"
+        integrity="sha512-5Hs3dF2AEPkpNAR7UiOHba+lRSJNeM2ECkwxUIxC1Q/FLycGTbNapWXB4tP889k5T5Ju8fs4b1P5z/iB4nMfSQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        /* General Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            height: 60px;
+            background-color: #0f1111;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            height: 50px;
+            width: 100px;
+        }
+
+        .logo {
+            background-image: url("/static/ipl.png");
+            background-size: cover;
+            height: 50px;
+            width: 100px;
+        }
+
+        .nav-search {
+            display: flex;
+            justify-content: space-evenly;
+            background-color: pink;
+            width: 620px;
+            height: 40px;
+            border-radius: 4px;
+        }
+
+        .search-select {
+            background-color: #f3f3f3;
+            width: 50px;
+            text-align: center;
+            border: none;
+            border-top-left-radius: 4px;
+            border-bottom-left-radius: 4px;
+        }
+
+        .search-input {
+            width: 100%;
+            font-size: 1rem;
+            border: none;
+        }
+
+        .search-icon {
+            width: 45px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1rem;
+            background-color: rgb(255, 174, 0);
+        }
+
+        .hero {
+            background-image: url("/static/all-rounders.png");
+            background-size: cover;
+            height: 600px;
+        }
+
+        .players {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-evenly;
+            background-color: #e2e7e6;
+            padding: 20px;
+        }
+
+        .box {
+            height: 400px;
+            width: 23%;
+            background-color: white;
+            padding: 20px 0px 15px;
+            margin: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .box-img {
+            height: 300px;
+            background-size: cover;
+            margin: 1rem;
+            cursor: pointer;
+        }
+
+        .box-content {
+            margin: 0 1rem;
+            text-align: center;
+        }
+
+        .foot-panel {
+            background-color: #37475a;
+            color: white;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.85rem;
+        }
+
+        /* Fullscreen image styles */
+        .full-screen-img {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .full-screen-img img {
+            max-width: 90%;
+            max-height: 90%;
+        }
+
+        .full-screen-img .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 2rem;
+            color: #fff;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="navbar">
+            <div class="nav-logo">
+                <div class="logo"></div>
+            </div>
+            <div class="nav-search">
+                <select class="search-select">
+                    <option>All</option>
+                </select>
+                <input type="text" placeholder="Search" class="search-input">
+                <div class="search-icon">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+    <div class="hero"></div>
+    <div class="players">
+        <!-- Players' boxes -->
+
+        <!-- Additional player boxes go here -->
+        <!-- Example: -->
+        <div class="box" data-link="https://app.powerbi.com/reportEmbed?reportId=27d8e2f9-998c-496a-b4ce-6bbfdcbe644a&autoAuth=true&ctid=b92b2e4c-dc91-47e9-bc84-f5f977755abb">
+            <div class="box-content">
+                <h2>Hardik pandya</h2>
+                <div class="box-img"
+                    style="background-image: url('/static/hardip.jpg');"></div>
+            </div>
+        </div>
+        <div class="box" data-link="https://app.powerbi.com/reportEmbed?reportId=0b0baf28-f2d4-4d50-8d58-17654ba8840e&autoAuth=true&ctid=b92b2e4c-dc91-47e9-bc84-f5f977755abb">
+            <div class="box-content">
+                <h2>Ravindra Jadeja</h2>
+                <div class="box-img"
+                    style="background-image: url('/static/ravindra\ jadeja.jpg');"></div>
+            </div>
+        </div>
+        <div class="box" data-link="https://app.powerbi.com/reportEmbed?reportId=4a19b601-e8dd-40df-aa77-2723e72376d6&autoAuth=true&ctid=b92b2e4c-dc91-47e9-bc84-f5f977755abb">
+            <div class="box-content">
+                <h2>Axar Patel</h2>
+                <div class="box-img"
+                    style="background-image: url('/static/axar\ patel.jpg');"></div>
+            </div>
+        </div>
+        <div class="box" data-link="https://app.powerbi.com/reportEmbed?reportId=1f996a54-4ad7-4f03-9c31-347f39570e92&autoAuth=true&ctid=b92b2e4c-dc91-47e9-bc84-f5f977755abb">
+            <div class="box-content">
+                <h2>Liam Livingstone</h2>
+                <div class="box-img"
+                    style="background-image: url('/static/liam_livingstone-removebg-preview.png');"></div>
+            </div>
+        </div>
+        <div class="box" data-link="https://app.powerbi.com/reportEmbed?reportId=bf8ef0fb-709d-4278-9c09-fe2283e3b7df&autoAuth=true&ctid=b92b2e4c-dc91-47e9-bc84-f5f977755abb">
+            <div class="box-content">
+                <h2>Krunal Pandya</h2>
+                <div class="box-img"
+                    style="background-image: url('/static/krunal\ pandya.jpg');"></div>
+            </div>
+        </div>
+        <div class="box" data-link="https://app.powerbi.com/reportEmbed?reportId=8bac0850-ac6e-4ed1-af3d-713c114924b1&autoAuth=true&ctid=b92b2e4c-dc91-47e9-bc84-f5f977755abb">
+            <div class="box-content">
+                <h2>Sam Curran</h2>
+                <div class="box-img"
+                    style="background-image: url('/static/sam\ curran.jpg');"></div>
+            </div>
+        </div>
+        <div class="box" data-link="https://app.powerbi.com/reportEmbed?reportId=ab4e57a5-ea33-436c-9c46-1bdde9ebbb66&autoAuth=true&ctid=b92b2e4c-dc91-47e9-bc84-f5f977755abb">
+            <div class="box-content">
+                <h2>Romario Shepherd</h2>
+                <div class="box-img"
+                    style="background-image: url('/static/Wanindu-Hasaranga.jpg');"></div>
+            </div>
+        </div>
+        <div class="box" data-link="https://app.powerbi.com/reportEmbed?reportId=f6150cf1-07ac-4ab7-9f74-c7761af29041&autoAuth=true&ctid=b92b2e4c-dc91-47e9-bc84-f5f977755abb">
+            <div class="box-content">
+                <h2>Abhishek Sharma</h2>
+                <div class="box-img"
+                    style="background-image: url('/static/abhishka\ sharma.jpg');"></div>
+            </div>
+        </div>
+        <div class="box" data-link="https://app.powerbi.com/reportEmbed?reportId=98b89c4a-afd4-45d3-acb3-414ba70c0aa6&autoAuth=true&ctid=b92b2e4c-dc91-47e9-bc84-f5f977755abb">
+            <div class="box-content">
+                <h2>Moeen Ali</h2>
+                <div class="box-img"
+                    style="background-image: url('/static/moun\ ali.jpg');"></div>
+            </div>
+        </div>
+        <div class="box" data-link="https://app.powerbi.com/reportEmbed?reportId=27c50baa-79bd-44cf-a10d-9fd5b5c53af7&autoAuth=true&ctid=b92b2e4c-dc91-47e9-bc84-f5f977755abb">
+            <div class="box-content">
+                <h2>Pat Cummins</h2>
+                <div class="box-img"
+                    style="background-image: url('/static/pat\ cummins.jpg');"></div>
+            </div>
+        </div>
+        <div class="box" data-link="https://app.powerbi.com/reportEmbed?reportId=471be02b-319d-458d-be87-c9dc0db3caf0&autoAuth=true&ctid=b92b2e4c-dc91-47e9-bc84-f5f977755abb">
+            <div class="box-content">
+                <h2>Washington Sundar</h2>
+                <div class="box-img"
+                    style="background-image: url('/static/washington\ sundar.jpg');"></div>
+            </div>
+        </div>
+        <div class="box" data-link="https://app.powerbi.com/reportEmbed?reportId=252f43f2-a358-4c3a-bd3f-d6f1d126176d&autoAuth=true&ctid=b92b2e4c-dc91-47e9-bc84-f5f977755abb">
+            <div class="box-content">
+                <h2>Marcus Stoinis</h2>
+                <div class="box-img"
+                    style="background-image: url('/static/marcus\ stoinis.jpg');"></div>
+            </div>
+        </div>
+    </div>
+    <!-- Continue adding as necessary -->
+    </div>
+
+    <div class="full-screen-img" id="fullscreen">
+        <span class="close-btn" id="closeFullscreen">&times;</span>
+        <img src="" alt="Player Fullscreen">
+    </div>
+
+    <footer>
+        <div class="foot-panel">
+            Thank you
+        </div>
+    </footer>
+    <script>
+        // Handle click events to navigate to dashboard links
+        document.querySelectorAll('.box').forEach(box => {
+            box.addEventListener('click', () => {
+                const link = box.getAttribute('data-link');
+                if (link) {
+                    if (link.startsWith('http')) {
+                        // Open external links in a new tab
+                        window.open(link, '_blank');
+                    } else {
+                        // Navigate to internal links
+                        window.location.href = link;
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

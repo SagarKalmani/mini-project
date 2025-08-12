@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome</title>
+    <form action="{url_for('predict')}"></form>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: url('/static/background1.jpeg') no-repeat center center fixed;
+            background-size: cover;
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            text-align: center;
+            padding-top: 20%;
+            color: rgb(13, 13, 13);
+        }
+        .button {
+            margin-top: 20px;
+            padding: 15px 30px;
+            font-size: 20px;
+            color: rgb(7, 6, 6);
+            background-color: #ff4500;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .button:hover {
+            background-color: #e03c00;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome to the IPL Info Page!</h1>
+        <form action="{{ url_for('predict')}}">
+            <button class="button">Click Here</button>
+
+        </form>
+    </div>
+</body>
+</html>

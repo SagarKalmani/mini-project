@@ -1,0 +1,52 @@
+<html>
+<head>
+    <style>
+        body {
+            background-image: url('/static/image1.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .button {
+            width: 400px;
+            height: 50px;
+            font-size: 20px;
+            font-weight: bold;
+            background-color: rgba(255, 255, 255, 0.7);
+            border: 2px solid #333;
+            border-radius: 5px;
+            text-align: center;
+            text-decoration: none;
+            color: black; /* Text color */
+            line-height: 50px; /* Vertically center text */
+            display: inline-block; /* Makes <a> behave like a button */
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px; /* Space between buttons */
+            margin-top: 50px;
+        }
+
+        form {
+            margin: 0; /* Remove default margin from forms */
+        }
+    </style>
+</head>
+<body>
+    <div class="button-container">
+        <form action="{{ url_for('ballers') }}">
+            <button class="button" type="submit">Bowlers</button>
+        </form>
+        <form action="{{ url_for('batters') }}">
+            <button class="button" type="submit">Bats Man</button>
+        </form>
+        <form action="{{ url_for('allrounder') }}">
+            <button class="button" type="submit">All Rounder</button>
+        </form>
+        <a href="http://ipldataanalytics.streamlit.app" class="button">Detailed Analysis</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPL</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css"
+        integrity="sha512-5Hs3dF2AEPkpNAR7UiOHba+lRSJNeM2ECkwxUIxC1Q/FLycGTbNapWXB4tP889k5T5Ju8fs4b1P5z/iB4nMfSQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        /* General Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            height: 60px;
+            background-color: #0f1111;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            height: 50px;
+            width: 100px;
+        }
+
+        .logo {
+            background-image: url("/static/ipl.png");
+            background-size: cover;
+            height: 50px;
+            width: 100px;
+        }
+
+        .nav-search {
+            display: flex;
+            justify-content: space-evenly;
+            background-color: pink;
+            width: 620px;
+            height: 40px;
+            border-radius: 4px;
+        }
+
+        .search-select {
+            background-color: #f3f3f3;
+            width: 50px;
+            text-align: center;
+            border: none;
+            border-top-left-radius: 4px;
+            border-bottom-left-radius: 4px;
+        }
+
+        .search-input {
+            width: 100%;
+            font-size: 1rem;
+            border: none;
+        }
+
+        .search-icon {
+            width: 45px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1rem;
+            background-color: rgb(255, 174, 0);
+        }
+
+        .hero {
+            background-image: url("/static/batters (2).png");
+            background-size: cover;
+            height: 600px;
+        }
+
+        .players {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-evenly;
+            background-color: #e2e7e6;
+            padding: 20px;
+        }
+
+        .box {
+            height: 400px;
+            width: 23%;
+            background-color: white;
+            padding: 20px 0px 15px;
+            margin: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .box-img {
+            height: 300px;
+            background-size: cover;
+            margin: 1rem;
+            cursor: pointer;
+        }
+
+        .box-content {
+            margin: 0 1rem;
+            text-align: center;
+        }
+
+        .foot-panel {
+            background-color: #37475a;
+            color: white;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.85rem;
+        }
+
+        /* Fullscreen image styles */
+        .full-screen-img {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .full-screen-img img {
+            max-width: 90%;
+            max-height: 90%;
+        }
+
+        .full-screen-img .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 2rem;
+            color: #fff;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="navbar">
+            <div class="nav-logo">
+                <div class="logo"></div>
+            </div>
+            <div class="nav-search">
+                <select class="search-select">
+                    <option>All</option>
+                </select>
+                <input type="text" placeholder="Search" class="search-input">
+                <div class="search-icon">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+    <div class="hero"></div>
+    <div class="players">
+        <!-- Players' boxes -->
+
+        <!-- Additional player boxes go here -->
+        <!-- Example: -->
+        <div class="box" data-link="https://app.powerbi.com/reportEmbed?reportId=01c45546-83b7-4132-81dc-f72cc4d18551&autoAuth=true&ctid=b92b2e4c-dc91-47e9-bc84-f5f977755abb">
+            <div class="box-content">
+                <h2>Virat Kohli</h2>
+                <div class="box-img"
+                    style="background-image: url('/static/virat.jpg');"></div>
+            </div>
+        </div>
+        <div class="box" data-link="https://app.powerbi.com/reportEmbed?reportId=8005a098-bcd4-4435-8f4c-88d0d2f06f6c&autoAuth=true&ctid=b92b2e4c-dc91-47e9-bc84-f5f977755abb">
+            <div class="box-content">
+                <h2>Ruturaj-Gaikwad</h2>
+                <div class="box-img" 
+                    style="background-image: url('/static/Ruturaj-Gaikwad.png');"></div>
+            </div>
+        </div>
+        <div class="box" data-link="https://app.powerbi.com/reportEmbed?reportId=37ffe53d-33cf-44be-9364-8bf997fe6d62&autoAuth=true&ctid=b92b2e4c-dc91-47e9-bc84-f5f977755abb">
+            <div class="box-content">
+                <h2>Devon Conway</h2>
+                <div class="box-img" 
+                    style="background-image: url('/static/devon\ conway.png');"></div>
+            </div>
+        </div> 
+        <div class="box"
+            data-link="https://app.powerbi.com/reportEmbed?reportId=4093c414-3a86-46cb-94e2-4df3cae23d7d&autoAuth=true&ctid=b92b2e4c-dc91-47e9-bc84-f5f977755abb">
+            <div class="box-content">
+                <h2>Faf Du Plesis</h2>
+                <div class="box-img" 
+                    style="background-image: url('/static/Faf\ Duplesis.jpg');"></div>
+            </div>
+        </div>
+        <div class="box"
+            data-link="https://app.powerbi.com/reportEmbed?reportId=42ce14f2-df02-45c1-a1b0-b4ce083969bb&autoAuth=true&ctid=b92b2e4c-dc91-47e9-bc84-f5f977755abb">
+            <div class="box-content">
+                <h2>Glenn Maxwell</h2>
+                <div class="box-img"
+                    style="background-image: url('/static/glenn\ maxwell.jpg');"></div>
+            </div>
+        </div>
+        <div class="box"
+            data-link="https://app.powerbi.com/reportEmbed?reportId=5bad5fd4-907a-4e7f-a5ed-fbe78920dd6e&autoAuth=true&ctid=b92b2e4c-dc91-47e9-bc84-f5f977755abb">
+            <div class="box-content">
+                <h2>Ishan Kishan</h2>
+                <div class="box-img" 
+                    style="background-image: url('/static/ishan\ kishan.jpg');"></div>
+            </div>
+        </div>
+        <div class="box"
+            data-link="https://app.powerbi.com/reportEmbed?reportId=3374a474-3436-4390-97cc-4cf89fb26601&autoAuth=true&ctid=b92b2e4c-dc91-47e9-bc84-f5f977755abb">
+            <div class="box-content">
+                <h2>Jos Buttler</h2>
+                <div class="box-img" 
+                    style="background-image: url('/static/jos\ buttler\ yadav.jpg');"></div>
+            </div>
+        </div>
+        <div class="box"
+            data-link="https://app.powerbi.com/reportEmbed?reportId=2e9a9b31-a937-49c9-97dd-ca388493f7b8&autoAuth=true&ctid=b92b2e4c-dc91-47e9-bc84-f5f977755abb">
+            <div class="box-content">
+                <h2>Kane willmson</h2>
+                <div class="box-img"
+                    style="background-image: url('/static/kanne\ willmson.jpg');"></div>
+            </div>
+        </div>
+        <div class="box"
+            data-link="https://app.powerbi.com/reportEmbed?reportId=8692868d-d562-4df7-a58f-0af78a642733&autoAuth=true&ctid=b92b2e4c-dc91-47e9-bc84-f5f977755abb">
+            <div class="box-content">
+                <h2>K L Rahul</h2>
+                <div class="box-img" 
+                    style="background-image: url('/static/kl\ rahul.jpg');"></div>
+            </div>
+        </div>
+        <div class="box"
+            data-link="https://app.powerbi.com/reportEmbed?reportId=b39264e7-1270-4e5e-8769-6a38e98c21fd&autoAuth=true&ctid=b92b2e4c-dc91-47e9-bc84-f5f977755abb">
+            <div class="box-content">
+                <h2>Surya Kumar yadav</h2>
+                <div class="box-img"
+                    style="background-image: url('/static/surya\ kumar\ yadav.jpg');"></div>
+            </div>
+        </div>
+        <div class="box"
+            data-link="https://app.powerbi.com/reportEmbed?reportId=5047ccda-5bcf-47c9-9673-0563b3a05804&autoAuth=true&ctid=b92b2e4c-dc91-47e9-bc84-f5f977755abb">
+            <div class="box-content">
+                <h2>MS Dhoni</h2>
+                <div class="box-img" 
+                    style="background-image: url('/static/ms\ dhoni.jpg');"></div>
+            </div>
+        </div>
+        <div class="box"
+            data-link="https://app.powerbi.com/reportEmbed?reportId=df5b483b-928b-4140-a24f-16ac594dca6b&autoAuth=true&ctid=b92b2e4c-dc91-47e9-bc84-f5f977755abb">
+            <div class="box-content">
+                <h2>Nitish Rana</h2>
+                <div class="box-img" 
+                    style="background-image: url('/static/nitish\ rana.jpg');"></div>
+            </div>
+        </div>
+        <div class="box"
+            data-link="https://app.powerbi.com/reportEmbed?reportId=31ea0353-3646-475e-aec2-3b016485f6d2&autoAuth=true&ctid=b92b2e4c-dc91-47e9-bc84-f5f977755abb">
+            <div class="box-content">
+                <h2>Prabhsimaran Singh </h2>
+                <div class="box-img" 
+                    style="background-image: url('/static/prabhsimran\ singh.jpg');"></div>
+            </div>
+        </div>
+        <div class="box"
+            data-link="https://app.powerbi.com/reportEmbed?reportId=1c9d3fdc-ccec-425e-8404-7819683c3748&autoAuth=true&ctid=b92b2e4c-dc91-47e9-bc84-f5f977755abb">
+            <div class="box-content">
+                <h2>Quinton De Kock</h2>
+                <div class="box-img"
+                    style="background-image: url('/static/quinton\ de\ kock.jpg');"></div>
+            </div>
+        </div>
+        <div class="box"
+            data-link="https://app.powerbi.com/reportEmbed?reportId=9af196d4-c258-4f3f-9b9f-8241a2397f28&autoAuth=true&ctid=b92b2e4c-dc91-47e9-bc84-f5f977755abb">
+            <div class="box-content">
+                <h2>Rahul Tripathi</h2>
+                <div class="box-img"
+                    style="background-image: url('/static/rahul\ tripha.jpg');"></div>
+            </div>
+        </div>
+        <div class="box"
+            data-link="https://app.powerbi.com/reportEmbed?reportId=98f5911b-daaa-4a22-b4a3-beacc98dd08e&autoAuth=true&ctid=b92b2e4c-dc91-47e9-bc84-f5f977755abb">
+            <div class="box-content">
+                <h2>Rajat Patidar</h2>
+                <div class="box-img" 
+                    style="background-image: url('/static/rajat\ patidar.jpg');"></div>
+            </div>
+        </div>
+        <div class="box"
+            data-link="https://app.powerbi.com/reportEmbed?reportId=ea976626-2d5b-4caf-bbfc-86a8769271b2&autoAuth=true&ctid=b92b2e4c-dc91-47e9-bc84-f5f977755abb">
+            <div class="box-content">
+                <h2>Rinku Singh</h2>
+                <div class="box-img" 
+                    style="background-image: url('/static/rinku\ singh.jpg');"></div>
+            </div>
+        </div>
+        <div class="box"
+            data-link="https://app.powerbi.com/reportEmbed?reportId=015b66ba-5cf7-4cfc-89bf-2c91e5e7bf56&autoAuth=true&ctid=b92b2e4c-dc91-47e9-bc84-f5f977755abb">
+            <div class="box-content">
+                <h2>Rishab </h2>
+                <div class="box-img"
+                    style="background-image: url('/static/rishab\ pant.jpg');"></div>
+            </div>
+        </div>
+        <div class="box"
+            data-link="https://app.powerbi.com/reportEmbed?reportId=a4f4e9be-4d1a-4cd7-86cf-319584494194&autoAuth=true&ctid=b92b2e4c-dc91-47e9-bc84-f5f977755abb">
+            <div class="box-content">
+                <h2>Rohit Sharma</h2>
+                <div class="box-img" 
+                    style="background-image: url('/static/rohit\ sharma.jpg');"></div>
+            </div>
+        </div>
+        <div class="box"
+            data-link="https://app.powerbi.com/reportEmbed?reportId=74d1edbb-f9ba-4ce0-98da-ca98b2d42334&autoAuth=true&ctid=b92b2e4c-dc91-47e9-bc84-f5f977755abb">
+            <div class="box-content">
+                <h2>yashasvi jaiswal</h2>
+                <div class="box-img"
+                    style="background-image: url('/static/yashasvi\ jaiswal\ yadav.jpg');"></div>
+            </div>
+        </div>
+        <div class="box"
+            data-link="https://app.powerbi.com/reportEmbed?reportId=e362f3f2-1974-42aa-b794-3d893f9d7c2c&autoAuth=true&ctid=b92b2e4c-dc91-47e9-bc84-f5f977755abb">
+            <div class="box-content">
+                <h2>Sanju Samson</h2>
+                <div class="box-img" 
+                    style="background-image: url('/static/sanju\ samson.jpg');"></div>
+            </div>
+        </div>
+        <div class="box"
+            data-link="">
+            <div class="box-content">
+                <h2>Shreys Iyer </h2>
+                <div class="box-img" 
+                    style="background-image: url('/static/sheryes\ lyer.jpg');"></div>
+            </div>
+        </div>
+        <div class="box"
+            data-link="https://app.powerbi.com/reportEmbed?reportId=1251fceb-e735-4bfa-93e6-e500b19dafc0&autoAuth=true&ctid=b92b2e4c-dc91-47e9-bc84-f5f977755abb">
+            <div class="box-content">
+                <h2>Shivam Dude</h2>
+                <div class="box-img" 
+                    style="background-image: url('/static/shivam\ Dude.jpg');"></div>
+            </div>
+        </div>
+        <div class="box"
+            data-link="https://app.powerbi.com/reportEmbed?reportId=9be1af91-a1ca-4d38-ae77-88694eac0fe8&autoAuth=true&ctid=b92b2e4c-dc91-47e9-bc84-f5f977755abb">
+            <div class="box-content">
+                <h2>Shubham Gill</h2>
+                <div class="box-img"
+                    style="background-image: url('/static/shubham\ gill.jpg');"></div>
+            </div>
+        </div>
+    </div>
+    <!-- Continue adding as necessary -->
+    </div>
+
+    <div class="full-screen-img" id="fullscreen">
+        <span class="close-btn" id="closeFullscreen">&times;</span>
+        <img src="" alt="Player Fullscreen">
+    </div>
+
+    <footer>
+        <div class="foot-panel">
+            Thank you
+        </div>
+    </footer>
+    <script>
+        // Handle click events to navigate to dashboard links
+        document.querySelectorAll('.box').forEach(box => {
+            box.addEventListener('click', () => {
+                const link = box.getAttribute('data-link');
+                if (link) {
+                    if (link.startsWith('http')) {
+                        // Open external links in a new tab
+                        window.open(link, '_blank');
+                    } else {
+                        // Navigate to internal links
+                        window.location.href = link;
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
